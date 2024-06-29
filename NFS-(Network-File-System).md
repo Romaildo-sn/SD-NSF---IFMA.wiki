@@ -70,11 +70,29 @@ Armazenamento: Sata 15Gb
 > Como de praxe, vamos garantir que o gerenciador de pacotes esteja atualizado rodando a instrução ``apt update && apt upgrade``<img src="https://github.com/Romaildo-sn/SD-NSF---IFMA/assets/173056802/aa87f15e-5e2e-4f90-a53e-47195f49d7bc" width=50%>
 
 * Agora na máquina cliente vamos executar a instrução ``apt install nfs-common``, para instalação do NFS.
+![image](https://github.com/Romaildo-sn/SD-NSF---IFMA/assets/173056802/6e5872a5-e953-41e3-b892-0765a024de7e)
+
 
 ## Configuração
 
 Para tornar os compartilhamentos remotos disponíveis no cliente, precisamos montar os diretórios que queremos compartilhar no servidor em diretórios vazios no cliente.
 
-Crie o diretório com o comando: ``mkdir /media/intranet``
+Crie o diretório com o comando: ``mkdir /media/intranet``  
+
+* Vamos efetuar um procedimento onde iremos adicionar o link do servidor no arquivo ``/etc/fstab`` para nosso caso é o IP: ``192.168.0.112``. Para adicionar utilizaremos a instrução: ``nano /etc/fstab``.  
+
+![image](https://github.com/Romaildo-sn/SD-NSF---IFMA/assets/173056802/e8d44642-26bd-4062-85ed-314e9af18282)
 
 
+* Após a criação podemos montar o diretório entre cliente e servidor utilizaremos a instrução:
+```
+mount 192.168.0.112:/intranet /media/intranet
+```
+
+* Podemos verificar se a montagem foi bem sucedida através do comando ``df -h``, constatando o compartilhamento montado.  
+
+![image](https://github.com/Romaildo-sn/SD-NSF---IFMA/assets/173056802/762b5b19-6437-4801-a502-a5ad850c2d78)
+
+> Podemos ainda efetuar o teste de gravação de arquivos e verificar o compartilhamento utilizando os respectivos comandos abaixo separadamente.  
+``touch /media/intranet/arquivo.test``  
+``ls -l /media/intranet/arquivo.test``
